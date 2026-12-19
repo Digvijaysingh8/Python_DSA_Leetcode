@@ -1,7 +1,7 @@
 # Write your MySQL query statement below
 WITH numbered AS (
     SELECT num,
-           ROW_NUMBER() OVER (ORDER BY id)
+           id
          - ROW_NUMBER() OVER (PARTITION BY num ORDER BY id) AS grp
     FROM Logs
 )
